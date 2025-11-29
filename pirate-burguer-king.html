@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pirate Burguer King — hamburguesas y snacks piratas. Menú y carrito con interfaz accesible.">
+    <meta name="author" content="Pirate Burguer King — Monster Trio">
+    <meta name="theme-color" content="#081124">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Pirate Burguer King — Menú Pirata">
+    <meta property="og:description" content="Hamburguesas y snacks piratas. Menú y carrito con interfaz accesible.">
+    <meta property="og:image" content="Burguer Pirate King.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pirate Burguer King — Menú Pirata">
+    <meta name="twitter:description" content="Hamburguesas y snacks piratas. Menú y carrito con interfaz accesible.">
+    <meta name="twitter:image" content="Burguer Pirate King.jpg">
+    <link rel="icon" href="Burguer Pirate King.jpg" type="image/jpeg">
+    <title>Pirate Burguer King</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root{--pbk-blue:#0b63e5;--pbk-red:#e11d48;--pbk-yellow:#ffd430}
+        /* Map generic variables so global CSS picks up the palette */
+        :root{
+            --card-bg: linear-gradient(135deg,var(--pbk-blue),var(--pbk-red));
+            --card-text: var(--pbk-yellow);
+            --btn-bg: var(--pbk-yellow);
+            --btn-color: var(--pbk-blue);
+            --popup-bg: #081124;
+        }
+        .anime-font{color:var(--pbk-blue)}
+        .header{border-bottom:3px solid var(--pbk-blue)}
+        .producto-card{background:linear-gradient(135deg,var(--pbk-blue),var(--pbk-red));color:var(--pbk-yellow)}
+        .precio{color:var(--pbk-yellow);font-weight:bold}
+        .mas-btn,.hai-btn,.google-btn,.close-btn{background:var(--pbk-yellow);color:var(--pbk-blue)}
+        a.home-link{color:inherit;text-decoration:none}
+    </style>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Ventana emergente de horarios -->
+    <div id="popup-horarios" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="horarios-title">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('popup-horarios')">×</button>
+            <h3 id="horarios-title">Horarios de atención</h3>
+            <p><strong>Lunes a Viernes:</strong> 11:00 - 23:00</p>
+            <p><strong>Sábados:</strong> 10:00 - 00:00</p>
+        </div>
+    </div>
+
+    <!-- Ventana emergente de postres -->
+    <div id="popup-postres" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="postres-title">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('popup-postres')">×</button>
+            <h3 id="postres-title">¡Prueba nuestro postre!</h3>
+            <p>Ofrecemos <strong>Tesoro Chocolate del Pirata</strong> !</p>
+            <img src="arroz con leche.jpg" alt="Tesoro Chocolate" class="postre-img" loading="lazy" decoding="async">
+            <button class="hai-btn" onclick="closePopup('popup-postres')">Yohoho 🏴‍☠️</button>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo" style="order:0;">
+            <a href="index.html" class="home-link"><span class="anime-font">Pirate Burguer King</span></a>
+        </div>
+        <div class="cart-profile" style="order:1;">
+            <button class="cart-btn" title="Ver carrito" onclick="abrirCarrito()">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046876.png" alt="Plato" class="cart-icon">
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="#favoritos" class="menu-link">Favoritos</a></li>
+            <li><a href="#antojitos" class="menu-link">Antojitos</a></li>
+            <li><a href="#burgers" class="menu-link">Burgers</a></li>
+            <li><a href="#bebidas" class="menu-link">Bebidas</a></li>
+            <li><a href="#extras" class="menu-link">Extras</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section class="favoritos-section">
+            <h2 id="favoritos">Favoritos del Pirata</h2>
+            <div class="favoritos-list favoritos-grid">
+                <!-- Producto: Gran Hamburguesa del Capitán -->
+                <div class="producto-card">
+                    <img src="Gran Hamburguesa del Capitán.jpg" alt="Gran Hamburguesa del Capitán" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Gran Hamburguesa del Capitán</h3>
+                    <p class="desc">Doble carne, queso fundido, bacon crujiente y salsa pirata especial.</p>
+                    <div class="precio">28 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Gran Hamburguesa del Capitán', 28, 'Doble carne, queso fundido, bacon crujiente y salsa pirata especial.')">Más</button>
+                </div>
+                <!-- Producto: Sándwich del Tesoro -->
+                <div class="producto-card">
+                    <img src="Sándwich del Tesoro.jpg" alt="Sándwich del Tesoro" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Sándwich del Tesoro</h3>
+                    <p class="desc">Pan tostado con carnes ahumadas, queso cheddar y cebolla morada caramelizada.</p>
+                    <div class="precio">32 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Sándwich del Tesoro', 32, 'Pan tostado con carnes ahumadas, queso cheddar y cebolla morada caramelizada.')">Más</button>
+                </div>
+                <!-- Producto: Alitas del Kraken -->
+                <div class="producto-card">
+                    <img src="Alitas del Kraken.jpg" alt="Alitas del Kraken" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Alitas del Kraken</h3>
+                    <p class="desc">Alitas crujientes bañadas en salsa picante del Kraken con aderezo especial.</p>
+                    <div class="precio">24 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Alitas del Kraken', 24, 'Alitas crujientes bañadas en salsa picante del Kraken con aderezo especial.')">Más</button>
+                </div>
+                <!-- Producto: Hamburguesa Roja -->
+                <div class="producto-card">
+                    <img src="Hamburguesa Roja.jpg" alt="Hamburguesa Roja" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Hamburguesa Roja</h3>
+                    <p class="desc">Carne con tomate fresco, lechuga, queso y salsa roja picante.</p>
+                    <div class="precio">22 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Hamburguesa Roja', 22, 'Carne con tomate fresco, lechuga, queso y salsa roja picante.')">Más</button>
+                </div>
+                <!-- Producto: Papas del Barco Pirata -->
+                <div class="producto-card">
+                    <img src="Papas del Barco Pirata.jpg" alt="Papas del Barco Pirata" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Papas del Barco Pirata</h3>
+                    <p class="desc">Papas fritas crujientes con sal marina y condimentos de barco.</p>
+                    <div class="precio">12 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Papas del Barco Pirata', 12, 'Papas fritas crujientes con sal marina y condimentos de barco.')">Más</button>
+                </div>
+                <!-- Producto: Ensalada del Marino -->
+                <div class="producto-card">
+                    <img src="Ensalada del Marino.jpg" alt="Ensalada del Marino" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ensalada del Marino</h3>
+                    <p class="desc">Lechuga fresca, tomate, cebolla, y aderezo de vinagre balsámico pirata.</p>
+                    <div class="precio">18 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Ensalada del Marino', 18, 'Lechuga fresca, tomate, cebolla, y aderezo de vinagre balsámico pirata.')">Más</button>
+                </div>
+            </div>
+        </section>
+        <section class="antojitos-section">
+            <h2 id="antojitos">Antojitos Piratas</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Tabla de Quesos.jpg" alt="Tabla de Quesos" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Tabla de Quesos</h3>
+                    <p class="desc">Variedad de quesos fundidos con pan tostado.</p>
+                    <div class="precio">15 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Tabla de Quesos', 15, 'Variedad de quesos fundidos con pan tostado.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Nachos Piratas.jpg" alt="Nachos Piratas" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Nachos Piratas</h3>
+                    <p class="desc">Totopos con carne deshebrada, queso y salsa picante.</p>
+                    <div class="precio">18 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Nachos Piratas', 18, 'Totopos con carne deshebrada, queso y salsa picante.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Aros de Cebolla.jpg" alt="Aros de Cebolla" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Aros de Cebolla</h3>
+                    <p class="desc">Aros de cebolla rebozados y fritos, crujientes por fuera.</p>
+                    <div class="precio">14 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Aros de Cebolla', 14, 'Aros de cebolla rebozados y fritos, crujientes por fuera.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tacos-section">
+            <h2 id="burgers">Burgers Personalizadas</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Burguer.jpg" alt="Mini Burger" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Mini Burger</h3>
+                    <p class="desc">Una mini hamburguesa con toppings a tu elección.</p>
+                    <div class="precio">10 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(1, 10)">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Burguer.jpg" alt="3 Burgers" class="producto-img" loading="lazy" decoding="async">
+                    <h3>3 Burgers</h3>
+                    <p class="desc">Tres hamburguesas, combina los toppings a tu gusto.</p>
+                    <div class="precio">28 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(3, 28)">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Burguer.jpg" alt="5 Burgers" class="producto-img" loading="lazy" decoding="async">
+                    <h3>5 Burgers</h3>
+                    <p class="desc">Cinco hamburguesas, elige la combinación que prefieras.</p>
+                    <div class="precio">45 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(5, 45)">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="extras-section">
+            <h2 id="extras">Extras Piratas</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Salsa del Tesoro.jpg" alt="Salsa del Tesoro" class="producto-img">
+                    <h3>Salsa del Tesoro</h3>
+                    <p class="desc">Guacamole con especias del Caribe, receta secreta pirata.</p>
+                    <div class="precio">9 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Salsa del Tesoro', 9, 'Guacamole con especias del Caribe, receta secreta pirata.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Mermelada de Frutas Marinas.jpg" alt="Mermelada de Frutas Marinas" class="producto-img">
+                    <h3>Mermelada de Frutas Marinas</h3>
+                    <p class="desc">Mezcla de frutas tropicales, tomate y especias.</p>
+                    <div class="precio">8 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Mermelada de Frutas Marinas', 8, 'Mezcla de frutas tropicales, tomate y especias.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Tiras de Cuero.jpg" alt="Tiras de Cuero" class="producto-img">
+                    <h3>Tiras de Cuero</h3>
+                    <p class="desc">Tiras de queso frito, crujientes y doradas.</p>
+                    <div class="precio">7 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Tiras de Cuero', 7, 'Tiras de queso frito, crujientes y doradas.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bebidas-section">
+            <h2 id="bebidas">Bebidas del Océano</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Cerveza Sin Alcohol Pirata.jpg" alt="Cerveza Pirata" class="producto-img">
+                    <h3>Cerveza Sin Alcohol Pirata</h3>
+                    <p class="desc">Bebida oscura refrescante, la favorita de los piratas.</p>
+                    <div class="precio">9 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Cerveza Sin Alcohol Pirata', 9, 'Bebida oscura refrescante, la favorita de los piratas.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Agua de Pirata.jpg" alt="Agua de Pirata" class="producto-img">
+                    <h3>Agua de Pirata</h3>
+                    <p class="desc">Agua de frutas exóticas del Caribe con hielo.</p>
+                    <div class="precio">8 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Agua de Pirata', 8, 'Agua de frutas exóticas del Caribe con hielo.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Refresco Tormenta.jpg" alt="Refresco Tormenta" class="producto-img">
+                    <h3>Refresco Tormenta</h3>
+                    <p class="desc">Refresco cola oscuro con gas, como la tormenta en el mar.</p>
+                    <div class="precio">9 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Refresco Tormenta', 9, 'Refresco cola oscuro con gas, como la tormenta en el mar.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Jugo del Naufragio.jpg" alt="Jugo del Naufragio" class="producto-img">
+                    <h3>Jugo del Naufragio</h3>
+                    <p class="desc">Jugo de naranja natural, refrescante como el mar.</p>
+                    <div class="precio">8 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Jugo del Naufragio', 8, 'Jugo de naranja natural, refrescante como el mar.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popup especial para hamburguesas personalizadas -->
+        <div id="popup-tacos" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="taco-titulo">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-tacos')">×</button>
+                <h3 id="taco-titulo"></h3>
+                <p id="taco-desc"></p>
+                <form id="taco-form">
+                    <div id="taco-rellenos"></div>
+                    <div style="margin: 1rem 0; color: var(--btn-color); font-weight: bold;">
+                        Precio total: <span id="taco-precio"></span>
+                    </div>
+                    <textarea id="taco-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                    <button type="button" class="hai-btn" onclick="agregarTacosAlCarrito()">Agregar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ventana emergente del carrito -->
+        <div id="popup-carrito" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="popup-carrito-title">
+            <div class="popup-content" style="max-width: 420px;">
+                <button class="close-btn" onclick="closePopup('popup-carrito')">×</button>
+                <h3 id="popup-carrito-title">Tu pedido</h3>
+                <div id="carrito-lista"></div>
+                <div id="carrito-total" style="margin: 1rem 0; font-weight: bold;"></div>
+                <button class="google-btn" onclick="iniciarSesionGoogle()">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" style="width:20px;vertical-align:middle;margin-right:8px;">
+                    Iniciar sesión con Google
+                </button>
+                <button class="hai-btn" onclick="finalizarPedido()">Finalizar pedido</button>
+            </div>
+        </div>
+
+        <!-- Popup de detalle -->
+        <div id="popup-detalle" class="popup">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-detalle')">×</button>
+                <h3 id="detalle-nombre"></h3>
+                <p id="detalle-desc"></p>
+                <div class="detalle-precio">
+                    <span id="detalle-precio-unitario"></span> x 
+                    <button class="qty-btn" id="btn-menos" onclick="cambiarCantidad(-1)" type="button">-</button>
+                    <input type="number" id="detalle-cantidad" min="1" value="1" style="width:40px;text-align:center;" readonly>
+                    <button class="qty-btn" id="btn-mas" onclick="cambiarCantidad(1)" type="button">+</button>
+                    = <span id="detalle-precio-total"></span>
+                </div>
+                <textarea id="detalle-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                <button class="hai-btn" onclick="agregarAlCarrito()">Agregar</button>
+            </div>
+        </div>
+    </main>
+
+    <style>
+    .favoritos-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    .producto-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.36);
+        padding: 1rem;
+        width: 210px;
+        min-height: 340px;
+        text-align: center;
+        color: var(--card-text);
+        position: relative;
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .producto-img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: var(--card-text);
+        margin-bottom: 0.5rem;
+        border: 2px solid rgba(255,255,255,0.06);
+    }
+    .favoritos-list.favoritos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    @media (max-width: 900px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+    @media (max-width: 600px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr;
+        }
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        background: var(--page-bg, #0a0a0a);
+        padding: 1rem 2vw 1rem 2vw;
+    }
+    .logo {
+        flex: 1;
+        text-align: left;
+    }
+    .cart-profile {
+        margin-right: 0.5rem;
+    }
+    .carrito-item-box {
+        background: var(--cart-bg, #fff);
+        color: var(--cart-text, #222);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.24);
+        padding: 0.7rem;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+    }
+    .carrito-item-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid var(--card-text);
+    }
+    .carrito-item-content {
+        flex: 1;
+        min-width: 0;
+    }
+    .carrito-item-cantidad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    .carrito-item-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--card-text);
+        color: var(--card-bg);
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 2;
+    }
+    .carrito-item-close:hover {
+        background: var(--card-bg);
+        color: var(--card-text);
+    }
+    .carrito-item-aclaracion {
+        width: 100%;
+        margin-top: 2px;
+        border-radius: 5px;
+        border: 1px solid var(--card-text);
+        padding: 2px 6px;
+        font-size: 0.98em;
+        background: rgba(255,255,255,0.04);
+        color: var(--cart-text, #222);
+        resize: vertical;
+    }
+    </style>
+</body>
+</html>

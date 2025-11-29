@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Basic meta for GitHub Pages / social preview (customize values as needed) -->
+    <meta name="description" content="Monster Trio — menú y restaurantes temáticos: Tacos, Burgers y Ramen. Página de ejemplo con carrito y popups accesibles.">
+    <meta name="author" content="Monster Trio">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Monster Trio — Menú temático">
+    <meta property="og:description" content="Monster Trio — menú y restaurantes temáticos: Tacos, Burgers y Ramen.">
+    <meta property="og:image" content="taco.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Monster Trio — Menú temático">
+    <meta name="twitter:description" content="Monster Trio — menú y restaurantes temáticos: Tacos, Burgers y Ramen.">
+    <meta name="twitter:image" content="taco.jpg">
+    <link rel="icon" href="taco.jpg" type="image/jpeg">
+    <title>Monster Trio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+    <style>
+        .pirate-font {
+            font-family: 'Pirata One', cursive;
+            color: #ff6b00;
+            font-size: 3.5rem;
+            text-shadow: 3px 3px 0 #1a1a1a, 6px 6px 0 rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .header {
+            background: #0a0a0a;
+            padding: 1rem 2vw;
+            text-align: center;
+            border-bottom: 3px solid #ff6b00;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .restaurants-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .restaurant-card {
+            background: #1e1e1e;
+            border: 3px solid #ff6b00;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .restaurant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+        }
+        .restaurant-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .restaurant-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .restaurant-name {
+            font-size: 1.8rem;
+            color: #ff6b00;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .restaurant-desc {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .restaurant-btn {
+            background: #ff6b00;
+            color: #0a0a0a;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .restaurant-btn:hover {
+            background: #e55a00;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 class="pirate-font">⚔️ MONSTER TRIO ⚔️</h1>
+        <p style="color: #ff6b00; font-size: 1.2rem;">Bienvenido a la alianza gastronómica más temida</p>
+    </header>
+
+    <main>
+        <div class="restaurants-container">
+            <!-- Tacos Baratie -->
+            <div class="restaurant-card" onclick="window.location.href='tacosbaratie.html'">
+                <img src="taco.jpg" alt="Tacos Baratie" class="restaurant-img">
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Tacos Baratie</div>
+                    <p class="restaurant-desc">Deliciosos tacos mexicanos con un toque de aventura. ¡El mejor chef de alta mar!</p>
+                    <button class="restaurant-btn">Visitar</button>
+                </div>
+            </div>
+
+            <!-- Pirate Burguer King -->
+            <div class="restaurant-card" onclick="window.location.href='pirate-burguer-king.html'">
+                <img src="Burguer Pirate King.jpg" alt="Pirate Burguer King" class="restaurant-img">
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Pirate Burguer King</div>
+                    <p class="restaurant-desc">Hamburguesas de piratas con sabor salvaje. ¡Conquista los océanos con cada bocado!</p>
+                    <button class="restaurant-btn">Visitar</button>
+                </div>
+            </div>
+
+            <!-- Ramen Three Sticks -->
+            <div class="restaurant-card" onclick="window.location.href='ramen-three-sticks.html'">
+                <img src="ramen three sticks.jpg" alt="Ramen Three Sticks" class="restaurant-img">
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Ramen Three Sticks</div>
+                    <p class="restaurant-desc">Ramen asiático auténtico con el poder de tres cuchillos. ¡Fortaleza en cada sorbo!</p>
+                    <button class="restaurant-btn">Visitar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+        <!-- Popup especial para tacos personalizados -->
+        <div id="popup-tacos" class="popup">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-tacos')">×</button>
+                <h3 id="taco-titulo"></h3>
+                <p id="taco-desc"></p>
+                <form id="taco-form">
+                    <div id="taco-rellenos"></div>
+                    <div style="margin: 1rem 0; color: #7c3aed; font-weight: bold;">
+                        Precio total: <span id="taco-precio"></span>
+                    </div>
+                    <textarea id="taco-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                    <button type="button" class="hai-btn" onclick="agregarTacosAlCarrito()">Agregar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ventana emergente del carrito -->
+        <div id="popup-carrito" class="popup">
+            <div class="popup-content" style="max-width: 420px;">
+                <button class="close-btn" onclick="closePopup('popup-carrito')">×</button>
+                <h3>Tu pedido</h3>
+                <div id="carrito-lista"></div>
+                <div id="carrito-total" style="margin: 1rem 0; font-weight: bold;"></div>
+                <button class="google-btn" onclick="iniciarSesionGoogle()">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" style="width:20px;vertical-align:middle;margin-right:8px;">
+                    Iniciar sesión con Google
+                </button>
+                <button class="hai-btn" onclick="finalizarPedido()">Finalizar pedido</button>
+            </div>
+        </div>
+
+        <!-- Cambia los inputs de cantidad por botones + y - en el popup de detalle -->
+        <div id="popup-detalle" class="popup">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-detalle')">×</button>
+                <h3 id="detalle-nombre"></h3>
+                <p id="detalle-desc"></p>
+                <div class="detalle-precio">
+                    <span id="detalle-precio-unitario"></span> x 
+                    <button class="qty-btn" id="btn-menos" onclick="cambiarCantidad(-1)" type="button">-</button>
+                    <input type="number" id="detalle-cantidad" min="1" value="1" style="width:40px;text-align:center;" readonly>
+                    <button class="qty-btn" id="btn-mas" onclick="cambiarCantidad(1)" type="button">+</button>
+                    = <span id="detalle-precio-total"></span>
+                </div>
+                <textarea id="detalle-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                <button class="hai-btn" onclick="agregarAlCarrito()">Agregar</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cambia la lista de productos a un grid de cuadros -->
+    <style>
+    /* Puedes mover esto a tu style.css */
+    .favoritos-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    .producto-card {
+        background: #1e90ff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #0006;
+        padding: 1rem;
+        width: 210px;
+        min-height: 340px;
+        text-align: center;
+        color: #ffe066;
+        position: relative;
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .producto-img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #ffe066;
+        margin-bottom: 0.5rem;
+        border: 2px solid #ffe066;
+    }
+    .favoritos-list.favoritos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    @media (max-width: 900px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+    @media (max-width: 600px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr;
+        }
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        background: #0a0a0a;
+        padding: 1rem 2vw 1rem 2vw;
+    }
+    .logo {
+        flex: 1;
+        text-align: left;
+    }
+    .cart-profile {
+        margin-right: 0.5rem;
+    }
+    /* Carrito: cada producto en cuadro blanco */
+.carrito-item-box {
+    background: #fff;
+    color: #222;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0003;
+    padding: 0.7rem 0.7rem 0.7rem 0.7rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+.carrito-item-img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #ffe066;
+}
+.carrito-item-content {
+    flex: 1;
+    min-width: 0;
+}
+.carrito-item-cantidad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.carrito-item-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ffe066;
+    color: #1e90ff;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+}
+.carrito-item-close:hover {
+    background: #1e90ff;
+    color: #ffe066;
+}
+.carrito-item-aclaracion {
+    width: 100%;
+    margin-top: 2px;
+    border-radius: 5px;
+    border: 1px solid #ffe066;
+    padding: 2px 6px;
+    font-size: 0.98em;
+    background: #f8f8f8;
+    color: #222;
+    resize: vertical;
+}
+    </style>
+</body>
+</html>

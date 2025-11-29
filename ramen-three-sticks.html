@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ramen Three Sticks — recetas de ramen y antojitos asiáticos. Interfaz optimizada con carrito y popups accesibles.">
+    <meta name="author" content="Ramen Three Sticks — Monster Trio">
+    <meta name="theme-color" content="#071017">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Ramen Three Sticks — Menú de Ramen">
+    <meta property="og:description" content="Ramen Three Sticks — recetas de ramen y antojitos asiáticos. Interfaz optimizada con carrito y popups accesibles.">
+    <meta property="og:image" content="Ramen.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ramen Three Sticks — Menú de Ramen">
+    <meta name="twitter:description" content="Ramen Three Sticks — recetas de ramen y antojitos asiáticos.">
+    <meta name="twitter:image" content="Ramen.jpg">
+    <link rel="icon" href="Ramen.jpg" type="image/jpeg">
+    <title>Ramen Three Sticks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root{--r-green:#1fa25a;--r-purple:#6b21a8;--r-white:#ffffff}
+        /* Map generic variables to ramen palette so global CSS uses them */
+        :root{
+            --card-bg: linear-gradient(135deg,var(--r-green),var(--r-purple));
+            --card-text: var(--r-white);
+            --btn-bg: var(--r-white);
+            --btn-color: var(--r-purple);
+            --popup-bg: #071017;
+        }
+        .anime-font{color:var(--r-green)}
+        .header{border-bottom:3px solid var(--r-green)}
+        .producto-card{background:linear-gradient(135deg,var(--r-green),var(--r-purple));color:var(--r-white)}
+        .precio{color:var(--r-white);font-weight:bold}
+        .mas-btn,.hai-btn,.google-btn,.close-btn{background:var(--r-white);color:var(--r-purple)}
+        a.home-link{color:inherit;text-decoration:none}
+    </style>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Ventana emergente de horarios -->
+    <div id="popup-horarios" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="horarios-title">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('popup-horarios')">×</button>
+            <h3 id="horarios-title">Horarios de atención</h3>
+            <p><strong>Lunes a Viernes:</strong> 11:30 - 22:30</p>
+            <p><strong>Sábados:</strong> 12:00 - 23:30</p>
+        </div>
+    </div>
+
+    <!-- Ventana emergente de postres -->
+    <div id="popup-postres" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="postres-title">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closePopup('popup-postres')">×</button>
+            <h3 id="postres-title">¡Prueba nuestro postre!</h3>
+            <p>Ofrecemos <strong>Mochi Zen</strong> !</p>
+            <img src="arroz con leche.jpg" alt="Mochi Zen" class="postre-img" loading="lazy" decoding="async">
+            <button class="hai-btn" onclick="closePopup('popup-postres')">Itadakimasu 🍵</button>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo" style="order:0;">
+            <a href="index.html" class="home-link"><span class="anime-font">Ramen Three Sticks</span></a>
+        </div>
+        <div class="cart-profile" style="order:1;">
+            <button class="cart-btn" title="Ver carrito" onclick="abrirCarrito()">
+                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046876.png" alt="Plato" class="cart-icon">
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="#favoritos" class="menu-link">Favoritos</a></li>
+            <li><a href="#antojitos" class="menu-link">Antojitos</a></li>
+            <li><a href="#ramenes" class="menu-link">Ramenes</a></li>
+            <li><a href="#bebidas" class="menu-link">Bebidas</a></li>
+            <li><a href="#extras" class="menu-link">Extras</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section class="favoritos-section">
+            <h2 id="favoritos">Favoritos del Salón</h2>
+            <div class="favoritos-list favoritos-grid">
+                <!-- Producto: Ramen Clásico -->
+                <div class="producto-card">
+                    <img src="Ramen Clásico Zen.jpg" alt="Ramen Clásico" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen Clásico Zen</h3>
+                    <p class="desc">Fideos en caldo de hueso, huevo marinado, cerdo y cebolleta.</p>
+                    <div class="precio">25 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Ramen Clásico Zen', 25, 'Fideos en caldo de hueso, huevo marinado, cerdo y cebolleta.')">Más</button>
+                </div>
+                <!-- Producto: Ramen Picante -->
+                <div class="producto-card">
+                    <img src="Ramen Fuego Samurai.jpg" alt="Ramen Picante" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen Fuego Samurai</h3>
+                    <p class="desc">Fideos con caldo picante, germinados, pollo y salsa sriracha.</p>
+                    <div class="precio">28 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Ramen Fuego Samurai', 28, 'Fideos con caldo picante, germinados, pollo y salsa sriracha.')">Más</button>
+                </div>
+                <!-- Producto: Ramen de Mariscos -->
+                <div class="producto-card">
+                    <img src="Ramen del Océano.jpg" alt="Ramen de Mariscos" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen del Océano</h3>
+                    <p class="desc">Fideos con caldo de mariscos, camarones, calamar y algas.</p>
+                    <div class="precio">32 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Ramen del Océano', 32, 'Fideos con caldo de mariscos, camarones, calamar y algas.')">Más</button>
+                </div>
+                <!-- Producto: Ramen Vegetal -->
+                <div class="producto-card">
+                    <img src="Ramen Vegetal Armonía.jpg" alt="Ramen Vegetal" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen Vegetal Armonía</h3>
+                    <p class="desc">Fideos con caldo de verduras, brócoli, zanahoria y champiñones.</p>
+                    <div class="precio">22 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Ramen Vegetal Armonía', 22, 'Fideos con caldo de verduras, brócoli, zanahoria y champiñones.')">Más</button>
+                </div>
+                <!-- Producto: Tsukumen -->
+                <div class="producto-card">
+                    <img src="Tsukumen Especial.jpg" alt="Tsukumen" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Tsukumen Especial</h3>
+                    <p class="desc">Fideos fríos con caldo caliente para sumergir, cerdo ahumado.</p>
+                    <div class="precio">27 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Tsukumen Especial', 27, 'Fideos fríos con caldo caliente para sumergir, cerdo ahumado.')">Más</button>
+                </div>
+                <!-- Producto: Tonkotsu -->
+                <div class="producto-card">
+                    <img src="Tonkotsu Premium.jpg" alt="Tonkotsu" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Tonkotsu Premium</h3>
+                    <p class="desc">Caldo cremoso de hueso de cerdo, fideos blandos y carne.</p>
+                    <div class="precio">30 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Tonkotsu Premium', 30, 'Caldo cremoso de hueso de cerdo, fideos blandos y carne.')">Más</button>
+                </div>
+            </div>
+        </section>
+        <section class="antojitos-section">
+            <h2 id="antojitos">Antojitos Asiáticos</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Gyozas.jpg" alt="Gyozas" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Gyozas</h3>
+                    <p class="desc">Dumplings rellenos de cerdo y verdura, fritos o al vapor.</p>
+                    <div class="precio">12 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Gyozas', 12, 'Dumplings rellenos de cerdo y verdura, fritos o al vapor.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Edamame.jpg" alt="Edamame" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Edamame</h3>
+                    <p class="desc">Vainas de soja hervidas con sal marina, entrada refrescante.</p>
+                    <div class="precio">10 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Edamame', 10, 'Vainas de soja hervidas con sal marina, entrada refrescante.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Rolls Especiales.jpg" alt="Rolls Especiales" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Rolls Especiales</h3>
+                    <p class="desc">Rollos de fideos y verdura con salsa de soya y sésamo.</p>
+                    <div class="precio">14 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Rolls Especiales', 14, 'Rollos de fideos y verdura con salsa de soya y sésamo.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tacos-section">
+            <h2 id="ramenes">Ramenes Personalizados</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Ramen.jpg" alt="Mini Ramen" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Mini Ramen</h3>
+                    <p class="desc">Un tazón pequeño con tu proteína favorita.</p>
+                    <div class="precio">18 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(1, 18)">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Ramen Clásico Zen.jpg" alt="Ramen Regular" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen Regular</h3>
+                    <p class="desc">Tazón regular, combina caldo y proteínas a tu gusto.</p>
+                    <div class="precio">25 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(2, 25)">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Tonkotsu Premium.jpg" alt="Ramen Premium" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Ramen Premium</h3>
+                    <p class="desc">Tazón grande con múltiples proteínas y toppings.</p>
+                    <div class="precio">35 Bs</div>
+                    <button class="mas-btn" onclick="abrirTacoPersonalizado(3, 35)">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="extras-section">
+            <h2 id="extras">Extras Zen</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Salsa Picante Fuego.jpg" alt="Salsa Picante" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Salsa Picante Fuego</h3>
+                    <p class="desc">Salsa sriracha casera, picante y deliciosa.</p>
+                    <div class="precio">5 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Salsa Picante Fuego', 5, 'Salsa sriracha casera, picante y deliciosa.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Salsa Soya Premium.avif" alt="Salsa Soya" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Salsa Soya Premium</h3>
+                    <p class="desc">Salsa de soya japonesa de primera calidad.</p>
+                    <div class="precio">4 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Salsa Soya Premium', 4, 'Salsa de soya japonesa de primera calidad.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Arroz Frito Yakimeshi.jpg" alt="Arroz Frito" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Arroz Frito Yakimeshi</h3>
+                    <p class="desc">Arroz frito con verduras, huevo y salsa de soya.</p>
+                    <div class="precio">16 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Arroz Frito Yakimeshi', 16, 'Arroz frito con verduras, huevo y salsa de soya.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bebidas-section">
+            <h2 id="bebidas">Bebidas Asiáticas</h2>
+            <div class="favoritos-list">
+                <div class="producto-card">
+                    <img src="Té Verde Matcha.jpg" alt="Té Verde" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Té Verde Matcha</h3>
+                    <p class="desc">Bebida refrescante de té verde matcha, energizante.</p>
+                    <div class="precio">10 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Té Verde Matcha', 10, 'Bebida refrescante de té verde matcha, energizante.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Té de Jengibre Caliente.jpg" alt="Té de Jengibre" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Té de Jengibre Caliente</h3>
+                    <p class="desc">Té reconfortante de jengibre fresco, perfecto con ramen.</p>
+                    <div class="precio">7 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Té de Jengibre Caliente', 7, 'Té reconfortante de jengibre fresco, perfecto con ramen.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Refresco Frambuesa.jpg" alt="Refresco Asiático" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Refresco Frambuesa</h3>
+                    <p class="desc">Bebida refrescante de frambuesa natural con gas.</p>
+                    <div class="precio">7 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Refresco Frambuesa', 7, 'Bebida refrescante de frambuesa natural con gas.')">Más</button>
+                </div>
+                <div class="producto-card">
+                    <img src="Agua de Loto.jpg" alt="Agua de Loto" class="producto-img" loading="lazy" decoding="async">
+                    <h3>Agua de Loto</h3>
+                    <p class="desc">Bebida exótica de flor de loto, refrescante y aromática.</p>
+                    <div class="precio">9 Bs</div>
+                    <button class="mas-btn" onclick="abrirDetalleProducto('Agua de Loto', 9, 'Bebida exótica de flor de loto, refrescante y aromática.')">Más</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popup especial para ramenes personalizados -->
+        <div id="popup-tacos" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="taco-titulo">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-tacos')">×</button>
+                <h3 id="taco-titulo"></h3>
+                <p id="taco-desc"></p>
+                <form id="taco-form">
+                    <div id="taco-rellenos"></div>
+                    <div style="margin: 1rem 0; color: var(--btn-color); font-weight: bold;">
+                        Precio total: <span id="taco-precio"></span>
+                    </div>
+                    <textarea id="taco-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                    <button type="button" class="hai-btn" onclick="agregarTacosAlCarrito()">Agregar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ventana emergente del carrito -->
+        <div id="popup-carrito" class="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="popup-carrito-title">
+            <div class="popup-content" style="max-width: 420px;">
+                <button class="close-btn" onclick="closePopup('popup-carrito')">×</button>
+                <h3 id="popup-carrito-title">Tu pedido</h3>
+                <div id="carrito-lista"></div>
+                <div id="carrito-total" style="margin: 1rem 0; font-weight: bold;"></div>
+                <button class="google-btn" onclick="iniciarSesionGoogle()">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" style="width:20px;vertical-align:middle;margin-right:8px;">
+                    Iniciar sesión con Google
+                </button>
+                <button class="hai-btn" onclick="finalizarPedido()">Finalizar pedido</button>
+            </div>
+        </div>
+
+        <!-- Popup de detalle -->
+        <div id="popup-detalle" class="popup">
+            <div class="popup-content">
+                <button class="close-btn" onclick="closePopup('popup-detalle')">×</button>
+                <h3 id="detalle-nombre"></h3>
+                <p id="detalle-desc"></p>
+                <div class="detalle-precio">
+                    <span id="detalle-precio-unitario"></span> x 
+                    <button class="qty-btn" id="btn-menos" onclick="cambiarCantidad(-1)" type="button">-</button>
+                    <input type="number" id="detalle-cantidad" min="1" value="1" style="width:40px;text-align:center;" readonly>
+                    <button class="qty-btn" id="btn-mas" onclick="cambiarCantidad(1)" type="button">+</button>
+                    = <span id="detalle-precio-total"></span>
+                </div>
+                <textarea id="detalle-instrucciones" rows="2" placeholder="Instrucciones o recomendaciones del comensal..." style="width:90%;margin-top:10px;"></textarea>
+                <button class="hai-btn" onclick="agregarAlCarrito()">Agregar</button>
+            </div>
+        </div>
+    </main>
+
+    <style>
+    .favoritos-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    .producto-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.36);
+        padding: 1rem;
+        width: 210px;
+        min-height: 340px;
+        text-align: center;
+        color: var(--card-text);
+        position: relative;
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .producto-img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: var(--card-text);
+        margin-bottom: 0.5rem;
+        border: 2px solid rgba(255,255,255,0.06);
+    }
+    .favoritos-list.favoritos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    @media (max-width: 900px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+    @media (max-width: 600px) {
+        .favoritos-list.favoritos-grid {
+            grid-template-columns: 1fr;
+        }
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        background: var(--page-bg, #0a0a0a);
+        padding: 1rem 2vw 1rem 2vw;
+    }
+    .logo {
+        flex: 1;
+        text-align: left;
+    }
+    .cart-profile {
+        margin-right: 0.5rem;
+    }
+    .carrito-item-box {
+        background: var(--cart-bg, #fff);
+        color: var(--cart-text, #222);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.24);
+        padding: 0.7rem;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+    }
+    .carrito-item-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 2px solid var(--card-text);
+    }
+    .carrito-item-content {
+        flex: 1;
+        min-width: 0;
+    }
+    .carrito-item-cantidad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    .carrito-item-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--card-text);
+        color: var(--card-bg);
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 2;
+    }
+    .carrito-item-close:hover {
+        background: var(--card-bg);
+        color: var(--card-text);
+    }
+    .carrito-item-aclaracion {
+        width: 100%;
+        margin-top: 2px;
+        border-radius: 5px;
+        border: 1px solid var(--card-text);
+        padding: 2px 6px;
+        font-size: 0.98em;
+        background: rgba(255,255,255,0.04);
+        color: var(--cart-text, #222);
+        resize: vertical;
+    }
+    </style>
+</body>
+</html>
